@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEONGLIM | K-POP STRATEGY HUB</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+    <style>
+        :root {
+            --neon-main: #00ff9d; /* 트레이딩 상승 차트의 그린 */
+            --neon-accent: #ff007a; /* K-POP의 열정적인 핑크 */
+            --bg-deep: #050505;
+            --card-glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-deep);
+            color: #fff;
+            font-family: 'Pretendard', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Grid Pattern */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            background-image: 
+                linear-gradient(to bottom, rgba(5,5,5,0.7), var(--bg-deep)),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 157, 0.15), transparent 40%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 5px 12px;
+            border: 1px solid var(--neon-main);
+            color: var(--neon-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 0.9;
+            margin: 0;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .highlight {
+            -webkit-text-stroke: 1px white;
+            color: transparent;
+        }
+
+        /* Trading Value Matrix */
+        .matrix-section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 2px;
+            flex-grow: 1;
+            background: linear-gradient(90deg, var(--neon-main), transparent);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .strategy-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-glass);
+            padding: 40px;
+            position: relative;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .strategy-card:hover {
+            border-color: var(--neon-main);
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(0, 255, 157, 0.05);
+        }
+
+        .strategy-card h3 {
+            color: var(--neon-main);
+            font-size: 1.5rem;
+            margin-top: 0;
+        }
+
+        .strategy-card .num {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.1;
+        }
+
+        /* Data Box */
+        .data-wrap {
+            margin-top: 100px;
+            background: #111;
+            padding: 60px;
+            border-left: 10px solid var(--neon-accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .data-item h4 {
+            font-size: 3.5rem;
+            margin: 0;
+            color: var(--neon-accent);
+        }
+
+        /* Footer CTA */
+        footer {
+            padding: 150px 10% 80px;
+            text-align: center;
+        }
+
+        .cta-btn {
+            padding: 25px 60px;
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 0 5%; }
+            .data-wrap { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="label">TRADING THE CULTURE</div>
+        <h1>CHEONGLIM<br><span class="highlight">K-POP</span><br>ACADEMY</h1>
+        <p style="font-size: 1.2rem; color: #888; max-width: 600px; margin-top: 30px;">
+            목회적 헌신, 트레이더의 분석력, 그리고 전문가의 공간 미학이 결합된 
+            대한민국 유일의 글로벌 퍼포먼스 인큐베이팅 센터.
+        </p>
+    </section>
+
+    <section class="matrix-section">
+        <div class="section-title">CORE STRATEGY</div>
+        <div class="grid-container">
+            <div class="strategy-card">
+                <div class="num">01</div>
+                <h3>Spatial Logic</h3>
+                <p>인테리어 전문가가 설계한 0.1초의 잔상까지 계산된 조명 시네마토그래피.</p>
+            </div>
+            <div class="strategy-card">
+                <div class="num">02</div>
+                <h3>Market Analysis</h3>
+                <p>글로벌 엔터테인먼트 시장의 추세를 분석하여 최적화된 오디션 포트폴리오 제공.</p>
+            </div>
+            <div class="strategy-card">
+                <div class="num">03</div>
+                <h3>Spiritual Growth</h3>
+                <p>청림교회만의 따뜻한 멘토링을 통해 아티스트의 내면과 인성을 함께 구축.</p>
+            </div>
+        </div>
+
+        <div class="data-wrap">
+            <div class="data-item">
+                <p>GLOBAL NETWORK</p>
+                <h4>24+</h4>
+            </div>
+            <div class="data-item">
+                <p>PERFORMANCE GROWTH</p>
+                <h4>150%</h4>
+            </div>
+            <div class="data-item" style="max-width: 400px;">
+                <p style="line-height: 1.8;">
+                    우리는 단순한 동작을 가르치지 않습니다. 
+                    시장 가치를 높이는 <b>'퍼포먼스 자산'</b>을 설계합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="margin-bottom: 40px; color: #666;">Ready to Invest in Your Vision?</p>
+        <a href="#" class="cta-btn">PROJECT START</a>
+        <p style="margin-top: 80px; font-size: 0.8rem; color: #444;">
+            © 2026 CHEONGLIM ACADEMY. ARCHITECTED BY EXPERTS.
+        </p>
